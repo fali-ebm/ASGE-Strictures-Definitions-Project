@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard — GI Strictures Working Group</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a2e;--teal:#0d7a6e;--teal-light:#e8f5f3;--line:#e2e0d8;--muted:#5c5c7a;--bg:#f7f6f2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.header{background:var(--ink);color:#fff;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-family:'DM Serif Display',serif;font-size:1.2rem}
+.header .meta{font-size:.8rem;color:rgba(255,255,255,.5)}
+.shell{max-width:1200px;margin:32px auto;padding:0 24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.stat .num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:500;color:var(--teal)}
+.stat .label{font-size:.85rem;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.btn{padding:12px 24px;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.card-header{padding:16px 24px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#faf9f6;padding:10px 16px;text-align:left;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word;max-width:300px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#faf9f6}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--teal-light);color:var(--teal)}
+.delete-btn{color:#b91c1c;font-size:.8rem;text-decoration:none}
+.delete-btn:hover{text-decoration:underline}
+.empty{text-align:center;padding:60px;color:var(--muted)}
+.empty .icon{font-size:3rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Admin Dashboard</h1>
+  <div class="meta">GI Strictures Working Group · Definitions Project</div>
+</div>
+<div class="shell">
+  <div class="stats">
+    <div class="stat">
+      <div class="num">{{ count }}</div>
+      <div class="label">Total Responses</div>
+    </div>
+    <div class="stat">
+      <div class="num">{% if responses %}{{ responses[-1].submitted_at[:10] }}{% else %}—{% endif %}</div>
+      <div class="label">Most Recent Submission</div>
+    </div>
+    <div class="stat">
+      <div class="num">{% if responses %}{{ responses | selectattr('role') | list | length }}{% else %}0{% endif %}</div>
+      <div class="label">Responses with Role Identified</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-teal" href="/admin/export.csv?key={{ key }}">⬇ Export CSV</a>
+    <a class="btn btn-dark" href="/" target="_blank">↗ View Survey</a>
+    <a class="btn btn-outline" href="/admin?key={{ key }}">↻ Refresh</a>
+  </div>
+
+  {% if responses %}
+  <div class="card">
+    <div class="card-header">
+      <span>All Responses</span>
+      <span class="badge">{{ count }} total</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Submitted</th>
+          <th>Role</th>
+          <th>Institution</th>
+          <th>Overall Agreement (F.1)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in responses | reverse %}
+        <tr>
+          <td><span style="font-family:monospace;font-size:.8rem;color:#888">{{ r.id[:8] }}…</span></td>
+          <td>{{ r.submitted_at[:16].replace('T',' ') }}</td>
+          <td>{{ r.get('role','—') }}</td>
+          <td>{{ r.get('institution','—') }}</td>
+          <td>{{ r.get('qf_1_agree','—') }}</td>
+          <td><a class="delete-btn" href="/admin/delete/{{ r.id }}?key={{ key }}" onclick="return confirm('Delete this response?')">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card">
+    <div class="empty">
+      <div class="icon">📋</div>
+      <p>No responses yet. Share the survey link to begin collecting responses.</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>

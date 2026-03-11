@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: gi-stricture-survey
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
+    disk:
+      name: survey-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1

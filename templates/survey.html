@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GI Strictures Working Group Definitions Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --ink: #1a1a2e;
+  --muted: #5c5c7a;
+  --subtle: #9090a8;
+  --line: #e2e0d8;
+  --teal: #0d7a6e;
+  --teal-light: #e8f5f3;
+  --teal-mid: #b2dbd7;
+  --gold: #c4882a;
+  --gold-light: #fdf5e8;
+  --red: #b91c1c;
+  --edit-blue: #2563eb;
+  --edit-light: #eff6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+/* ── HEADER ── */
+.site-header{background:var(--ink);color:#fff;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200}
+.site-header .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;letter-spacing:.01em;color:#fff;display:flex;align-items:center;gap:10px}
+.site-header .logo span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(13,122,110,.35)}
+.header-meta{font-size:.8rem;color:rgba(255,255,255,.5);font-weight:300}
+/* ── LAYOUT ── */
+.shell{display:flex;max-width:1280px;margin:0 auto;padding:32px 24px 80px;gap:28px;align-items:flex-start}
+/* ── SIDEBAR ── */
+.sidebar{width:260px;flex-shrink:0;position:sticky;top:80px}
+.sidebar-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sidebar-title{padding:16px 18px 12px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle);border-bottom:1px solid var(--line)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 18px;cursor:pointer;transition:all .15s;border-left:3px solid transparent;font-size:.9rem;color:var(--muted)}
+.nav-item:hover{background:#faf9f6;color:var(--ink)}
+.nav-item.active{background:var(--teal-light);border-left-color:var(--teal);color:var(--teal);font-weight:500}
+.nav-item .num{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--subtle);min-width:20px}
+.nav-item.active .num{color:var(--teal)}
+.progress-bar{height:3px;background:var(--line);border-radius:0}
+.progress-fill{height:100%;background:var(--teal);border-radius:0;transition:width .4s ease}
+.progress-label{padding:12px 18px;font-size:.8rem;color:var(--subtle);display:flex;justify-content:space-between}
+/* ── MAIN ── */
+.main{flex:1;min-width:0}
+/* ── HERO ── */
+.hero{background:var(--ink);border-radius:20px;padding:36px 40px;margin-bottom:24px;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(13,122,110,.25) 0%,transparent 60%)}
+.hero-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:10px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1.15;color:#fff;position:relative;z-index:1}
+.hero h1 em{color:var(--teal-mid);font-style:normal}
+.hero-desc{margin-top:14px;font-size:.95rem;color:rgba(255,255,255,.65);line-height:1.6;max-width:560px;position:relative;z-index:1}
+.hero-badges{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.03em}
+.badge-teal{background:rgba(13,122,110,.25);color:var(--teal-mid);border:1px solid rgba(13,122,110,.3)}
+.badge-gold{background:rgba(196,136,42,.2);color:#f5c76a;border:1px solid rgba(196,136,42,.25)}
+/* ── SECTION CARDS ── */
+.section{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.section-header{padding:20px 28px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:14px}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:500;color:var(--teal);background:var(--teal-light);border:1px solid var(--teal-mid);padding:4px 8px;border-radius:6px;white-space:nowrap;margin-top:2px}
+.section-title-wrap{}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--ink)}
+.section-subtitle{font-size:.87rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.section-body{padding:24px 28px}
+/* ── QUESTION BLOCK ── */
+.q-block{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.q-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q-label{font-size:.95rem;font-weight:500;color:var(--ink);line-height:1.5;margin-bottom:6px}
+.q-helper{font-size:.83rem;color:var(--subtle);margin-bottom:12px;line-height:1.5;background:var(--gold-light);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0}
+/* ── LIKERT ── */
+.likert-wrap{margin:12px 0}
+.likert-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--subtle);margin-bottom:6px;font-weight:500}
+.likert-scale{display:flex;gap:6px}
+.likert-btn{flex:1;padding:10px 4px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:500;color:var(--muted);transition:all .15s;text-align:center}
+.likert-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-light)}
+.likert-btn.selected{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 4px 10px rgba(13,122,110,.25)}
+.likert-btn.high.selected{background:var(--teal);border-color:var(--teal)}
+.likert-btn.low.selected{background:#7c3aed;border-color:#7c3aed}
+/* ── RADIO / CHECKBOX ── */
+.choice-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.choice-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:all .15s}
+.choice-item:hover{border-color:var(--teal-mid);background:var(--teal-light)}
+.choice-item input{margin-top:2px;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
+.choice-item label{cursor:pointer;font-size:.9rem;color:var(--ink);line-height:1.45}
+.choice-item.selected{border-color:var(--teal);background:var(--teal-light)}
+/* ── TEXT INPUT ── */
+textarea.q-input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);background:#fafafa;resize:vertical;min-height:80px;transition:border-color .15s}
+textarea.q-input:focus{outline:none;border-color:var(--teal);background:#fff}
+input.q-input{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);background:#fafafa;transition:border-color .15s}
+input.q-input:focus{outline:none;border-color:var(--teal);background:#fff}
+select.q-input{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);background:#fafafa;cursor:pointer}
+/* ── TABLE QUESTIONS ── */
+.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.87rem}
+.matrix-table th{background:var(--ink);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.8rem}
+.matrix-table th:not(:first-child){text-align:center;white-space:nowrap}
+.matrix-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.matrix-table tr:nth-child(even) td{background:#faf9f6}
+.matrix-table input[type=radio]{accent-color:var(--teal);width:16px;height:16px;cursor:pointer}
+/* ── VIGNETTE ── */
+.vignette-box{background:linear-gradient(135deg,#f8fbff 0%,#f0fdf9 100%);border:1.5px solid var(--teal-mid);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.vignette-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.vignette-text{font-size:.9rem;color:var(--ink);line-height:1.65}
+.vignette-text strong{color:var(--teal);font-weight:600}
+/* ── PARTICIPANT INFO ── */
+.pi-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.pi-grid{grid-template-columns:1fr}}
+.pi-field label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+/* ── SUBMIT ── */
+.submit-section{background:var(--ink);border-radius:16px;padding:32px 36px;margin-top:16px;color:#fff;text-align:center}
+.submit-section h3{font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:8px}
+.submit-section p{font-size:.9rem;color:rgba(255,255,255,.6);margin-bottom:24px}
+.btn-submit{background:var(--teal);color:#fff;border:none;padding:16px 48px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;letter-spacing:.03em;transition:all .2s;box-shadow:0 6px 20px rgba(13,122,110,.4)}
+.btn-submit:hover{background:#0b6960;transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,122,110,.5)}
+.btn-submit:disabled{background:#aaa;transform:none;box-shadow:none;cursor:default}
+/* ── SUCCESS ── */
+.success-screen{display:none;text-align:center;padding:60px 40px}
+.success-screen .check{width:72px;height:72px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem;color:#fff}
+.success-screen h2{font-family:'DM Serif Display',serif;font-size:1.8rem;margin-bottom:10px}
+.success-screen p{color:var(--muted);font-size:.95rem}
+/* ── EDIT MODE ── */
+.edit-toolbar{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.edit-fab{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.87rem;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;transition:all .2s;white-space:nowrap}
+.edit-fab:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.edit-fab.active{background:var(--edit-blue)}
+.edit-fab.save{background:var(--teal)}
+.edit-fab.export{background:var(--gold)}
+.edit-mode-indicator{position:fixed;top:0;left:0;right:0;height:3px;background:var(--edit-blue);z-index:999;display:none}
+/* Edit overlays */
+.edit-mode [data-editable]{cursor:text;border-radius:4px;transition:all .1s}
+.edit-mode [data-editable]:hover{outline:2px dashed var(--edit-blue);outline-offset:3px;background:var(--edit-light)}
+.edit-mode [data-editable]:focus{outline:2px solid var(--edit-blue);outline-offset:3px;background:var(--edit-light)}
+.q-edit-controls{display:none;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.edit-mode .q-edit-controls{display:flex}
+.q-edit-btn{padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font-size:.75rem;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .1s;display:flex;align-items:center;gap:4px}
+.q-edit-btn:hover{border-color:var(--edit-blue);color:var(--edit-blue);background:var(--edit-light)}
+.q-edit-btn.danger:hover{border-color:var(--red);color:var(--red);background:#fef2f2}
+.add-q-btn{display:none;width:100%;padding:10px;border:2px dashed var(--line);border-radius:10px;background:#faf9f6;cursor:pointer;color:var(--subtle);font-size:.87rem;font-family:'DM Sans',sans-serif;transition:all .15s;margin-top:12px}
+.edit-mode .add-q-btn{display:block}
+.add-q-btn:hover{border-color:var(--edit-blue);color:var(--edit-blue);background:var(--edit-light)}
+/* Add section btn */
+.add-section-btn{display:none;width:100%;padding:14px;border:2px dashed var(--line);border-radius:16px;background:#faf9f6;cursor:pointer;color:var(--subtle);font-size:.9rem;font-family:'DM Sans',sans-serif;margin-top:4px;margin-bottom:16px;transition:all .15s}
+.edit-mode .add-section-btn{display:block}
+.add-section-btn:hover{border-color:var(--edit-blue);color:var(--edit-blue);background:var(--edit-light)}
+/* Section edit controls */
+.section-edit-bar{display:none;gap:6px;padding:8px 28px;background:var(--edit-light);border-bottom:1px solid #bfdbfe;flex-wrap:wrap;align-items:center}
+.edit-mode .section-edit-bar{display:flex}
+.section-edit-bar span{font-size:.75rem;color:var(--edit-blue);font-weight:600;margin-right:4px}
+/* ── UTILITY ── */
+.divider{height:1px;background:var(--line);margin:20px 0}
+.note{background:var(--gold-light);border:1px solid #f0d48a;border-radius:10px;padding:12px 16px;font-size:.85rem;color:#7a5a00;line-height:1.5;margin-bottom:16px}
+.note strong{color:#6b4600}
+@media(max-width:900px){.shell{flex-direction:column}.sidebar{width:100%;position:static}.sidebar-card{display:none}}
+.required{color:var(--red);margin-left:2px}
+.char-count{font-size:.78rem;color:var(--subtle);text-align:right;margin-top:2px}
+.conditional{display:none}
+.conditional.shown{display:block}
+</style>
+</head>
+<body>
+
+<div class="edit-mode-indicator" id="editIndicator"></div>
+
+<header class="site-header">
+  <div class="logo">
+    <span></span>
+    GI Strictures Working Group
+  </div>
+  <div class="header-meta">Definitions Project · Expert Consensus Survey</div>
+</header>
+
+<div class="shell">
+  <!-- SIDEBAR NAV -->
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label"><span>Progress</span><span id="progressText">0%</span></div>
+      <div class="sidebar-title">Sections</div>
+      <div id="sidebarNav">
+        <div class="nav-item active" onclick="scrollToSection('sec-intro')"><span class="num">—</span>Introduction</div>
+        <div class="nav-item" onclick="scrollToSection('sec-participant')"><span class="num">PI</span>Participant Info</div>
+        <div class="nav-item" onclick="scrollToSection('sec-1')"><span class="num">01</span>Outcome Priorities</div>
+        <div class="nav-item" onclick="scrollToSection('sec-2')"><span class="num">02</span>Definition Framework</div>
+        <div class="nav-item" onclick="scrollToSection('sec-3')"><span class="num">03</span>Clinical Vignettes</div>
+        <div class="nav-item" onclick="scrollToSection('sec-4')"><span class="num">04</span>Etiology-Specific</div>
+        <div class="nav-item" onclick="scrollToSection('sec-5')"><span class="num">05</span>Anatomic-Specific</div>
+        <div class="nav-item" onclick="scrollToSection('sec-6')"><span class="num">06</span>Implementation</div>
+        <div class="nav-item" onclick="scrollToSection('sec-final')"><span class="num">✓</span>Final Agreement</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="surveyForm">
+
+    <!-- HERO -->
+    <div class="hero" id="sec-intro">
+      <div class="hero-eyebrow">Expert Consensus Survey</div>
+      <h1>GI Strictures Working Group<br><em>Definitions Project</em></h1>
+      <p class="hero-desc" data-editable contenteditable="false">
+        This survey aims to establish consensus definitions for recurrent and refractory benign strictures across the esophagus, duodenum/pylorus, and colorectum — anchored to patient-centered outcomes that meaningfully impact quality of life, functional status, and healthcare utilization.
+      </p>
+      <div class="hero-badges">
+        <span class="badge badge-teal">Single-Round Consensus Survey</span>
+        <span class="badge badge-gold">Anonymous Submission</span>
+        <span class="badge badge-teal">Multi-Stakeholder Panel</span>
+      </div>
+    </div>
+
+    <!-- BACKGROUND NOTE -->
+    <div class="note" id="sec-background">
+      <strong>Background:</strong> Significant heterogeneity exists in how "recurrent" and "refractory" benign GI strictures are defined across guidelines, trials, and observational studies. Esophageal strictures have an ASGE 2014 reference definition. Duodenal/pyloric and colorectal strictures have no consensus standard. This limits comparative research, trial design, and evidence-based treatment algorithms. This survey seeks to harmonize definitions across all three anatomic sites using patient-centered outcome anchors.
+    </div>
+
+    <!-- PARTICIPANT INFO -->
+    <div class="section" id="sec-participant">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">PI</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Participant Information</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Please provide your background information. All responses are anonymized in aggregate analysis.</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="pi-grid">
+          <div class="pi-field q-block">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕</button>
+            </div>
+            <label>Role / Specialty <span class="required">*</span></label>
+            <select class="q-input" name="role" required>
+              <option value="">Select your role…</option>
+              <option>Gastroenterologist</option>
+              <option>Interventional Endoscopist</option>
+              <option>Colorectal Surgeon</option>
+              <option>Upper GI / Bariatric Surgeon</option>
+              <option>IBD Specialist</option>
+              <option>Patient / Patient Advocate</option>
+              <option>Other Clinician</option>
+              <option>Researcher / Academic</option>
+            </select>
+          </div>
+          <div class="pi-field q-block">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕</button>
+            </div>
+            <label>Years in Practice / Experience</label>
+            <select class="q-input" name="years_experience">
+              <option value="">Select…</option>
+              <option>0–5 years</option>
+              <option>6–10 years</option>
+              <option>11–20 years</option>
+              <option>20+ years</option>
+              <option>N/A (patient)</option>
+            </select>
+          </div>
+          <div class="pi-field q-block">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕</button>
+            </div>
+            <label>Institution / Organization</label>
+            <input type="text" class="q-input" name="institution" placeholder="e.g. Mayo Clinic, Johns Hopkins…">
+          </div>
+          <div class="pi-field q-block">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕</button>
+            </div>
+            <label>Primary Anatomic Focus</label>
+            <select class="q-input" name="anatomic_focus">
+              <option value="">Select…</option>
+              <option>Esophageal</option>
+              <option>Gastroduodenal / Pyloric</option>
+              <option>Colorectal</option>
+              <option>General GI (all sites)</option>
+              <option>N/A (patient)</option>
+            </select>
+          </div>
+          <div class="pi-field q-block">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕</button>
+            </div>
+            <label>Approximate dilations performed per year <span style="font-size:.75rem;font-weight:300">(clinicians)</span></label>
+            <select class="q-input" name="dilations_per_year">
+              <option value="">Select…</option>
+              <option>&lt;10</option>
+              <option>10–50</option>
+              <option>51–100</option>
+              <option>100+</option>
+              <option>N/A</option>
+            </select>
+          </div>
+          <div class="pi-field q-block">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕</button>
+            </div>
+            <label>Email <span style="font-size:.75rem;font-weight:300">(optional, for follow-up)</span></label>
+            <input type="text" class="q-input" name="email" placeholder="your@email.com">
+          </div>
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(this.previousElementSibling)">+ Add Field</button>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section" id="sec-1">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Patient-Centered Outcome Priorities</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Definitions of "refractory" and "recurrent" strictures should be anchored to outcomes that matter to patients, not purely procedural metrics. Rate the importance of each outcome for defining treatment success or failure.</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="note"><strong>Scale:</strong> 1 = Not important → 9 = Critically important. In Delphi methodology, consensus is defined as ≥75% of respondents rating an item 7–9.</div>
+
+        <div id="sec1-questions">
+          <!-- Q1.1 -->
+          <div class="q-block" data-qid="q1_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.1 — Symptom-free interval (duration without obstructive symptoms requiring intervention)</div>
+            <div class="q-helper" data-editable contenteditable="false">Evidence shows mean dysphagia-free period of 2.4–3.3 months in refractory esophageal strictures. The interval increases by ~4.1 days per dilation over time.</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Not important</span><span>Critically important</span></div>
+              <div class="likert-scale" data-name="q1_1_importance">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <textarea class="q-input" name="q1_1_comment" placeholder="Optional comments…" rows="2"></textarea>
+          </div>
+
+          <!-- Q1.2 -->
+          <div class="q-block" data-qid="q1_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.2 — Quality of life impact (ability to eat normally, maintain work capacity, social functioning)</div>
+            <div class="q-helper" data-editable contenteditable="false">Patients with dysphagia for liquids have significantly worse quality-of-life scores than those with dysphagia for solids only.</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Not important</span><span>Critically important</span></div>
+              <div class="likert-scale" data-name="q1_2_importance">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <textarea class="q-input" name="q1_2_comment" placeholder="Optional comments…" rows="2"></textarea>
+          </div>
+
+          <!-- Q1.3 -->
+          <div class="q-block" data-qid="q1_3">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.3 — Nutritional status (weight maintenance, albumin, freedom from supplemental nutrition)</div>
+            <div class="q-helper" data-editable contenteditable="false">Malnutrition affects an estimated 20–40% of patients with refractory strictures, significantly increasing morbidity and healthcare utilization.</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Not important</span><span>Critically important</span></div>
+              <div class="likert-scale" data-name="q1_3_importance">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <textarea class="q-input" name="q1_3_comment" placeholder="Optional comments…" rows="2"></textarea>
+          </div>
+
+          <!-- Q1.4 -->
+          <div class="q-block" data-qid="q1_4">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.4 — Treatment burden (number of procedures, time away from work/family, procedural anxiety)</div>
+            <div class="q-helper" data-editable contenteditable="false">Mean number of dilations in refractory esophageal stricture cases: 11.7–15.5 per patient. Scheduled programs show better outcomes than on-demand approaches.</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Not important</span><span>Critically important</span></div>
+              <div class="likert-scale" data-name="q1_4_importance">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <textarea class="q-input" name="q1_4_comment" placeholder="Optional comments…" rows="2"></textarea>
+          </div>
+
+          <!-- Q1.5 -->
+          <div class="q-block" data-qid="q1_5">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.5 — Need for escalation (surgery, permanent stent, feeding tube)</div>
+            <div class="q-helper" data-editable contenteditable="false">Only 31.4% of patients with refractory esophageal strictures achieve clinical resolution without escalation to surgery, permanent stent, or percutaneous feeding. For Crohn's disease-associated duodenal strictures, 26.8–30.8% ultimately require surgery.</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Not important</span><span>Critically important</span></div>
+              <div class="likert-scale" data-name="q1_5_importance">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <textarea class="q-input" name="q1_5_comment" placeholder="Optional comments…" rows="2"></textarea>
+          </div>
+
+          <!-- Q1.6 -->
+          <div class="q-block" data-qid="q1_6">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.6 — Patient autonomy and predictability (ability to plan around scheduled vs. emergency interventions)</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Not important</span><span>Critically important</span></div>
+              <div class="likert-scale" data-name="q1_6_importance">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <textarea class="q-input" name="q1_6_comment" placeholder="Optional comments…" rows="2"></textarea>
+          </div>
+
+          <!-- Q1.7 open -->
+          <div class="q-block" data-qid="q1_7">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">1.7 — Are there other patient-centered outcomes not listed above that should be considered? Please describe.</div>
+            <textarea class="q-input" name="q1_7_other" rows="3" placeholder="Describe any additional outcomes…"></textarea>
+          </div>
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec1-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section" id="sec-2">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Proposed Unified Definition Framework</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Rate your agreement with the proposed definitions and threshold values. Please rate disagreement specifically and suggest modifications where relevant.</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="sec2-questions">
+
+          <!-- REFRACTORY PRIMARY -->
+          <div class="q-block" data-qid="q2_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">2.1 — REFRACTORY STRICTURE: Proposed Primary Criterion</div>
+            <div class="vignette-box">
+              <div class="vignette-label">Proposed Definition</div>
+              <div class="vignette-text" data-editable contenteditable="false">
+                A benign GI stricture that <strong>fails to achieve a symptom-free period of ≥12 weeks</strong> after <strong>≥3 technically successful dilations</strong> to an adequate target diameter, performed at appropriate intervals of 2–4 weeks apart, in the <strong>absence of active inflammation</strong>.<br><br>
+                <strong>Anatomic targets:</strong> Esophagus ≥14 mm · Duodenum/Pylorus: passage of adult gastroscope + symptom resolution · Colorectum: passage of adult colonoscope (~12–13 mm) + symptom resolution.
+              </div>
+            </div>
+            <div class="q-helper" data-editable contenteditable="false">Rationale: Mean dysphagia-free period in refractory esophageal strictures is 2.4–3.3 months. The current ASGE 4-week threshold may be too short. A 12-week threshold aligns with follow-up intervals and allows adequate assessment of adjunctive therapy response.</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+              <div class="likert-scale" data-name="q2_1_agree">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <div class="q-label" style="margin-top:12px;font-size:.87rem" data-editable contenteditable="false">If you disagree, what alternative symptom-free threshold would you propose?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q2_1_threshold" value="4w"><label>4 weeks (current ASGE)</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_threshold" value="8w"><label>8 weeks</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_threshold" value="12w"><label>12 weeks (proposed)</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_threshold" value="6m"><label>6 months</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_threshold" value="other"><label>Other (specify in comments)</label></label>
+            </div>
+            <div class="q-label" style="margin-top:12px;font-size:.87rem" data-editable contenteditable="false">Preferred number of dilations before classifying as refractory:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q2_1_dilations" value="2"><label>2 dilations</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_dilations" value="3"><label>3 dilations (proposed)</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_dilations" value="4"><label>4 dilations</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_dilations" value="5"><label>5 dilations (ASGE esophageal)</label></label>
+              <label class="choice-item"><input type="radio" name="q2_1_dilations" value="other"><label>Other (specify)</label></label>
+            </div>
+            <textarea class="q-input" name="q2_1_comment" rows="2" placeholder="Comments on the refractory primary definition…"></textarea>
+          </div>
+
+          <!-- REFRACTORY SECONDARY -->
+          <div class="q-block" data-qid="q2_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">2.2 — REFRACTORY STRICTURE: Secondary Criteria</div>
+            <div class="q-helper" data-editable contenteditable="false">Rate each proposed secondary criterion. Any ONE criterion should qualify a patient as having a refractory stricture, even if the primary criterion is not met.</div>
+
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width:55%">Secondary Criterion</th>
+                  <th>Strongly<br>Disagree</th>
+                  <th>Neutral</th>
+                  <th>Strongly<br>Agree</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&gt;6 dilations within 12 months to maintain symptom control</td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_1" value="1"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_1" value="5"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_1" value="9"></td>
+                </tr>
+                <tr>
+                  <td>Requirement for enteral or parenteral nutritional support due to stricture</td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_2" value="1"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_2" value="5"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_2" value="9"></td>
+                </tr>
+                <tr>
+                  <td>Need for surgical intervention for stricture management</td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_3" value="1"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_3" value="5"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_3" value="9"></td>
+                </tr>
+                <tr>
+                  <td>Permanent stent placement as definitive therapy</td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_4" value="1"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_4" value="5"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_4" value="9"></td>
+                </tr>
+                <tr>
+                  <td>Inability to achieve target diameter after 5 dilation attempts (technical failure)</td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_5" value="1"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_5" value="5"></td>
+                  <td style="text-align:center"><input type="radio" name="sec_crit_5" value="9"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="q-label" style="margin-top:16px;font-size:.87rem" data-editable contenteditable="false">Should classification as "refractory" require both the primary AND ≥1 secondary criterion, or is either sufficient alone?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q2_2_logic" value="both"><label>Must meet BOTH primary AND ≥1 secondary criterion</label></label>
+              <label class="choice-item"><input type="radio" name="q2_2_logic" value="either"><label>Meeting EITHER primary OR ≥1 secondary is sufficient</label></label>
+              <label class="choice-item"><input type="radio" name="q2_2_logic" value="unsure"><label>Unsure</label></label>
+            </div>
+            <textarea class="q-input" name="q2_2_comment" rows="2" placeholder="Comments on secondary criteria…"></textarea>
+          </div>
+
+          <!-- RECURRENT -->
+          <div class="q-block" data-qid="q2_3">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">2.3 — RECURRENT STRICTURE: Proposed Definition</div>
+            <div class="vignette-box">
+              <div class="vignette-label">Proposed Definition</div>
+              <div class="vignette-text" data-editable contenteditable="false">
+                Return of <strong>clinically meaningful obstructive symptoms requiring intervention</strong> occurring <strong>≥12 weeks</strong> after achieving target diameter and initial symptom resolution from endoscopic therapy.<br><br>
+                <em>Key distinction:</em> Recurrent strictures demonstrate an initial adequate response, while refractory strictures fail to achieve one.
+              </div>
+            </div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+              <div class="likert-scale" data-name="q2_3_agree">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+            <div class="q-label" style="margin-top:12px;font-size:.87rem">Should the recurrent stricture definition vary by etiology?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q2_3_etiology" value="yes"><label>Yes — some etiologies (e.g., caustic, radiation) have inherently shorter remission periods</label></label>
+              <label class="choice-item"><input type="radio" name="q2_3_etiology" value="no"><label>No — maintain a uniform definition across all etiologies</label></label>
+              <label class="choice-item"><input type="radio" name="q2_3_etiology" value="unsure"><label>Unsure</label></label>
+            </div>
+            <textarea class="q-input" name="q2_3_comment" rows="2" placeholder="Comments on the recurrent stricture definition…"></textarea>
+          </div>
+
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec2-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- SECTION 3: VIGNETTES -->
+    <div class="section" id="sec-3">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Clinical Vignettes</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Apply the proposed definitions to realistic clinical scenarios. Your responses identify where the definitions work well and where they need refinement.</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="sec3-questions">
+
+          <!-- VIGNETTE 1 -->
+          <div class="q-block" data-qid="q3_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="vignette-box">
+              <div class="vignette-label">Vignette 1 — Esophageal Stricture (Caustic)</div>
+              <div class="vignette-text" data-editable contenteditable="false">
+                A <strong>62-year-old man</strong> with caustic ingestion 2 years ago presents with progressive dysphagia. Treatment course: (1) dilated 8→12 mm, improved 3 weeks; (2) dilated 10→14 mm, improved 5 weeks; (3) dilated 11→15 mm, improved 6 weeks; (4) dilated 10→15 mm, improved 4 weeks. Now presents 4 weeks after 4th dilation with recurrent dysphagia.
+              </div>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">3.1a — Using the PROPOSED definition (≥3 dilations, 12-week threshold), classify this patient:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_1a" value="refractory"><label>Refractory stricture (meets primary criterion)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1a" value="recurrent"><label>Recurrent stricture (achieved response but recurred &lt;12 weeks)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1a" value="neither"><label>Neither — needs more dilations before classification</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1a" value="unsure"><label>Unsure</label></label>
+            </div>
+            <div class="q-label" style="margin-top:14px;font-size:.87rem" data-editable contenteditable="false">3.1b — Using the CURRENT ASGE definition (5 dilations, 4-week threshold), classify this patient:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_1b" value="refractory"><label>Refractory</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1b" value="recurrent"><label>Recurrent</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1b" value="neither"><label>Neither</label></label>
+            </div>
+            <div class="q-label" style="margin-top:14px;font-size:.87rem" data-editable contenteditable="false">3.1c — Which classification better reflects this patient's status and guides management?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_1c" value="proposed"><label>Proposed definition</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1c" value="asge"><label>Current ASGE definition</label></label>
+              <label class="choice-item"><input type="radio" name="q3_1c" value="neither"><label>Neither is adequate</label></label>
+            </div>
+            <textarea class="q-input" name="q3_1_comment" rows="2" placeholder="Comments on this vignette…"></textarea>
+          </div>
+
+          <!-- VIGNETTE 2 -->
+          <div class="q-block" data-qid="q3_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="vignette-box">
+              <div class="vignette-label">Vignette 2 — Pyloric Stricture (NSAID-induced)</div>
+              <div class="vignette-text" data-editable contenteditable="false">
+                A <strong>45-year-old woman</strong> with NSAID-induced pyloric ulcer disease presents with nausea, vomiting, and early satiety. Pyloric stricture does not allow passage of standard gastroscope. Treatment course: (1) dilation to 15 mm, symptom-free 8 weeks; (2) dilation to 18 mm, symptom-free 10 weeks; (3) dilation to 18 mm, symptom-free 14 weeks. Now presents with recurrent symptoms 14 weeks after 3rd dilation.
+              </div>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">3.2a — Using the proposed definition, classify this patient:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_2a" value="refractory"><label>Refractory stricture</label></label>
+              <label class="choice-item"><input type="radio" name="q3_2a" value="recurrent"><label>Recurrent stricture (initial success exceeded 12 weeks, but symptoms returned)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_2a" value="success"><label>Treatment success (12-week threshold met — durable response)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_2a" value="unsure"><label>Unsure</label></label>
+            </div>
+            <div class="q-label" style="margin-top:14px;font-size:.87rem" data-editable contenteditable="false">3.2b — Does this case suggest the 12-week threshold is:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_2b" value="tooshort"><label>Too short — should be extended to 6 months to predict durable response</label></label>
+              <label class="choice-item"><input type="radio" name="q3_2b" value="appropriate"><label>Appropriate — 14 weeks represents meaningful success even if not permanent</label></label>
+              <label class="choice-item"><input type="radio" name="q3_2b" value="irrelevant"><label>Not the right measure — cumulative symptom-free time matters more than single intervals</label></label>
+              <label class="choice-item"><input type="radio" name="q3_2b" value="etiology"><label>Etiology-dependent — different thresholds needed for peptic vs. Crohn's vs. caustic</label></label>
+            </div>
+            <textarea class="q-input" name="q3_2_comment" rows="2" placeholder="Comments on this vignette…"></textarea>
+          </div>
+
+          <!-- VIGNETTE 3 -->
+          <div class="q-block" data-qid="q3_3">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="vignette-box">
+              <div class="vignette-label">Vignette 3 — Colorectal Stricture (Crohn's, Anastomotic)</div>
+              <div class="vignette-text" data-editable contenteditable="false">
+                A <strong>38-year-old man</strong> with Crohn's disease has a sigmoid anastomotic stricture. Colonoscope cannot pass. Treatment: (1) dilation to 15 mm, symptom-free 4 months; (2) dilation to 18 mm, symptom-free 5 months; (3) dilation to 18 mm, symptom-free 3 months. Now presents with cramping and constipation 3 months after 3rd dilation. <strong>Crohn's disease is in remission</strong> on biologic therapy (fecal calprotectin &lt;50 μg/g).
+              </div>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">3.3a — Classify using the proposed definition:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_3a" value="refractory"><label>Refractory stricture (most recent interval &lt;12 weeks)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3a" value="recurrent"><label>Recurrent stricture (prior intervals were adequate — variable but acceptable response)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3a" value="success"><label>Treatment success (best interval 5 months; progressive pattern is positive)</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3a" value="adjunctive"><label>Adjunctive therapy needed before classifying — remission status requires reassessment</label></label>
+            </div>
+            <div class="q-label" style="margin-top:14px;font-size:.87rem" data-editable contenteditable="false">3.3b — Should quiescent inflammatory disease (documented remission) change the classification?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_3b" value="yes"><label>Yes — active inflammation should require separate classification</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3b" value="no"><label>No — functional outcomes should apply regardless of inflammatory status</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3b" value="unsure"><label>Unsure</label></label>
+            </div>
+            <div class="q-label" style="margin-top:14px;font-size:.87rem" data-editable contenteditable="false">3.3c — Should the trend in symptom-free intervals (4 mo → 5 mo → 3 mo) influence classification?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q3_3c" value="trend_matters"><label>Yes — the definition should account for trends, not just the most recent interval</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3c" value="most_recent"><label>No — the most recent interval should determine classification</label></label>
+              <label class="choice-item"><input type="radio" name="q3_3c" value="cumulative"><label>Use cumulative symptom-free time across all intervals</label></label>
+            </div>
+            <textarea class="q-input" name="q3_3_comment" rows="2" placeholder="Comments on this vignette…"></textarea>
+          </div>
+
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec3-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- SECTION 4: ETIOLOGY -->
+    <div class="section" id="sec-4">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Etiology-Specific Considerations</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Should the unified definition be modified based on stricture etiology, given well-documented differences in natural history and treatment response?</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="sec4-questions">
+
+          <div class="q-block" data-qid="q4_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">4.1 — Should the definition be modified based on stricture etiology?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q4_1" value="yes"><label>Yes — etiology-specific thresholds are needed</label></label>
+              <label class="choice-item"><input type="radio" name="q4_1" value="no"><label>No — maintain uniform definition across all etiologies</label></label>
+              <label class="choice-item"><input type="radio" name="q4_1" value="modifiers"><label>Unified core definition with etiology-specific modifiers</label></label>
+              <label class="choice-item"><input type="radio" name="q4_1" value="unsure"><label>Unsure</label></label>
+            </div>
+          </div>
+
+          <div class="q-block" data-qid="q4_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">4.2 — Rate agreement with proposed etiology-specific modifiers:</div>
+            <table class="matrix-table">
+              <thead>
+                <tr><th style="width:50%">Etiology + Proposed Modification</th><th>Disagree</th><th>Neutral</th><th>Agree</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Caustic / Radiation:</strong> Higher threshold ≥4 dilations (more refractory by nature; mean 5.37 sessions required)</td>
+                  <td style="text-align:center"><input type="radio" name="em_caustic" value="disagree"></td>
+                  <td style="text-align:center"><input type="radio" name="em_caustic" value="neutral"></td>
+                  <td style="text-align:center"><input type="radio" name="em_caustic" value="agree"></td>
+                </tr>
+                <tr>
+                  <td><strong>Crohn's Disease:</strong> Must document absence of active inflammation (endoscopic / imaging) before classifying as refractory</td>
+                  <td style="text-align:center"><input type="radio" name="em_crohns" value="disagree"></td>
+                  <td style="text-align:center"><input type="radio" name="em_crohns" value="neutral"></td>
+                  <td style="text-align:center"><input type="radio" name="em_crohns" value="agree"></td>
+                </tr>
+                <tr>
+                  <td><strong>Anastomotic strictures:</strong> Lower threshold ≥2 dilations (typically favorable response; earlier escalation warranted)</td>
+                  <td style="text-align:center"><input type="radio" name="em_anastomotic" value="disagree"></td>
+                  <td style="text-align:center"><input type="radio" name="em_anastomotic" value="neutral"></td>
+                  <td style="text-align:center"><input type="radio" name="em_anastomotic" value="agree"></td>
+                </tr>
+                <tr>
+                  <td><strong>Peptic / NSAID:</strong> Require documentation of acid suppression optimization and H. pylori status before classifying refractory</td>
+                  <td style="text-align:center"><input type="radio" name="em_peptic" value="disagree"></td>
+                  <td style="text-align:center"><input type="radio" name="em_peptic" value="neutral"></td>
+                  <td style="text-align:center"><input type="radio" name="em_peptic" value="agree"></td>
+                </tr>
+                <tr>
+                  <td><strong>Eosinophilic esophagitis:</strong> Require documentation of dietary / medical therapy for active eosinophilic inflammation</td>
+                  <td style="text-align:center"><input type="radio" name="em_eoe" value="disagree"></td>
+                  <td style="text-align:center"><input type="radio" name="em_eoe" value="neutral"></td>
+                  <td style="text-align:center"><input type="radio" name="em_eoe" value="agree"></td>
+                </tr>
+              </tbody>
+            </table>
+            <textarea class="q-input" name="q4_2_comment" rows="2" placeholder="Additional etiology-specific considerations…"></textarea>
+          </div>
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec4-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- SECTION 5: ANATOMIC-SPECIFIC -->
+    <div class="section" id="sec-5">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Anatomic-Specific Considerations</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Target diameter and functional endpoints differ by anatomic site. Rate agreement with the proposed endpoints for each location.</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="sec5-questions">
+          <div class="q-block" data-qid="q5_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">5.1 — Esophageal strictures: Should the ASGE 2014 definition be maintained, or replaced by the unified framework?</div>
+            <div class="q-helper" data-editable contenteditable="false">Current ASGE: ≥5 dilations to 14 mm for refractory; inability to maintain 4 weeks for recurrent. Proposed: ≥3 dilations, 12-week threshold. Evidence since 2014 shows mean dysphagia-free period of 2.4–3.3 months, suggesting a longer threshold may be more clinically meaningful.</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q5_1" value="maintain_asge"><label>Maintain ASGE 2014 definition for esophagus</label></label>
+              <label class="choice-item"><input type="radio" name="q5_1" value="unified"><label>Adopt unified definition (≥3 dilations, 12-week threshold)</label></label>
+              <label class="choice-item"><input type="radio" name="q5_1" value="hybrid"><label>Hybrid — use ASGE diameter target (14 mm) with new temporal threshold</label></label>
+              <label class="choice-item"><input type="radio" name="q5_1" value="unsure"><label>Unsure</label></label>
+            </div>
+            <textarea class="q-input" name="q5_1_comment" rows="2" placeholder="Comments…"></textarea>
+          </div>
+
+          <div class="q-block" data-qid="q5_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">5.2 — Duodenal/pyloric strictures: What is the most clinically meaningful "adequate response" endpoint?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="checkbox" name="q5_2" value="solid_food"><label>Ability to tolerate solid food diet</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_2" value="nv_resolution"><label>Resolution of nausea/vomiting</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_2" value="gastroscope"><label>Endoscopic passage of adult gastroscope</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_2" value="gastric_emptying"><label>Gastric emptying study normalization</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_2" value="weight"><label>Weight maintenance / nutritional adequacy</label></label>
+            </div>
+            <textarea class="q-input" name="q5_2_comment" rows="2" placeholder="Comments…"></textarea>
+          </div>
+
+          <div class="q-block" data-qid="q5_3">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">5.3 — Colorectal strictures: What is the most clinically meaningful "adequate response" endpoint?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="checkbox" name="q5_3" value="colonoscope"><label>Passage of adult colonoscope (~12–13 mm)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_3" value="obstruction"><label>Resolution of obstructive symptoms (pain, bloating, obstipation)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_3" value="bowel_function"><label>Normal bowel movements without laxatives</label></label>
+              <label class="choice-item"><input type="checkbox" name="q5_3" value="surveillance"><label>Ability to complete surveillance colonoscopy</label></label>
+            </div>
+            <div class="q-label" style="margin-top:14px;font-size:.87rem">Should anastomotic and non-anastomotic colorectal strictures be defined separately?</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q5_3_separate" value="yes"><label>Yes</label></label>
+              <label class="choice-item"><input type="radio" name="q5_3_separate" value="no"><label>No</label></label>
+              <label class="choice-item"><input type="radio" name="q5_3_separate" value="unsure"><label>Unsure</label></label>
+            </div>
+            <textarea class="q-input" name="q5_3_comment" rows="2" placeholder="Comments…"></textarea>
+          </div>
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec5-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- SECTION 6: IMPLEMENTATION -->
+    <div class="section" id="sec-6">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Outcome Measurement &amp; Implementation</div>
+          <div class="section-subtitle" data-editable contenteditable="false">What outcomes should be standardly reported in all clinical studies of benign GI strictures? What is needed for the definition to be adopted in practice?</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="sec6-questions">
+
+          <div class="q-block" data-qid="q6_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">6.1 — Select all outcomes that should be REQUIRED in clinical studies of benign GI strictures:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="dfs"><label>Dysphagia/obstruction-free survival (time-to-event, not just binary success/failure)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="validated_scores"><label>Validated symptom severity scores (dysphagia score, GCSI, etc.)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="qol"><label>Quality of life instruments (disease-specific preferred)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="proc_count"><label>Number of procedures per patient over defined follow-up period</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="nutrition"><label>Nutritional status markers (weight, albumin, supplemental nutrition)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="adverse_events"><label>Adverse event rates (standardized using ASGE lexicon)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="healthcare_util"><label>Healthcare utilization (hospitalizations, emergency visits, costs)</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="patient_sat"><label>Patient-reported treatment satisfaction</label></label>
+              <label class="choice-item"><input type="checkbox" name="q6_1" value="surgery_time"><label>Time to surgical intervention</label></label>
+            </div>
+          </div>
+
+          <div class="q-block" data-qid="q6_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">6.2 — Minimum follow-up duration for clinical studies of benign GI strictures:</div>
+            <div class="choice-list">
+              <label class="choice-item"><input type="radio" name="q6_2" value="6m"><label>6 months</label></label>
+              <label class="choice-item"><input type="radio" name="q6_2" value="12m"><label>12 months</label></label>
+              <label class="choice-item"><input type="radio" name="q6_2" value="24m"><label>24 months</label></label>
+              <label class="choice-item"><input type="radio" name="q6_2" value="other"><label>Other (specify)</label></label>
+            </div>
+            <textarea class="q-input" name="q6_2_comment" rows="2" placeholder="Comments…"></textarea>
+          </div>
+
+          <div class="q-block" data-qid="q6_3">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">6.3 — What is needed before this definition can be widely adopted? Rate importance (1–9):</div>
+            <table class="matrix-table">
+              <thead>
+                <tr><th style="width:55%">Implementation Need</th><th>Low<br>1–3</th><th>Moderate<br>4–6</th><th>High<br>7–9</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prospective multicenter validation study</td>
+                  <td style="text-align:center"><input type="radio" name="impl_1" value="low"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_1" value="mod"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_1" value="high"></td></tr>
+                <tr><td>Correlation with patient-reported outcomes</td>
+                  <td style="text-align:center"><input type="radio" name="impl_2" value="low"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_2" value="mod"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_2" value="high"></td></tr>
+                <tr><td>Endorsement by professional societies (ASGE, ACG, AGA, ASCRS)</td>
+                  <td style="text-align:center"><input type="radio" name="impl_3" value="low"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_3" value="mod"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_3" value="high"></td></tr>
+                <tr><td>Inter-rater reliability testing across specialties</td>
+                  <td style="text-align:center"><input type="radio" name="impl_4" value="low"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_4" value="mod"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_4" value="high"></td></tr>
+                <tr><td>Integration into clinical trial design guidance</td>
+                  <td style="text-align:center"><input type="radio" name="impl_5" value="low"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_5" value="mod"></td>
+                  <td style="text-align:center"><input type="radio" name="impl_5" value="high"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec6-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- SECTION FINAL -->
+    <div class="section" id="sec-final">
+      <div class="section-edit-bar">
+        <span>Section:</span>
+        <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+        <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+        <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+      </div>
+      <div class="section-header">
+        <div class="section-num">✓</div>
+        <div class="section-title-wrap">
+          <div class="section-title" data-editable contenteditable="false">Final Agreement &amp; Closing</div>
+          <div class="section-subtitle" data-editable contenteditable="false">Overall assessment and any additional comments for the working group.</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="sec-final-questions">
+          <div class="q-block" data-qid="qf_1">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">F.1 — Overall, do you support adopting a unified definition framework for recurrent and refractory benign GI strictures across esophagus, duodenum/pylorus, and colorectum?</div>
+            <div class="likert-wrap">
+              <div class="likert-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+              <div class="likert-scale" data-name="qf_1_agree">
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">1</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">2</button>
+                <button type="button" class="likert-btn low" onclick="selectLikert(this)">3</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">4</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">5</button>
+                <button type="button" class="likert-btn" onclick="selectLikert(this)">6</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">7</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">8</button>
+                <button type="button" class="likert-btn high" onclick="selectLikert(this)">9</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block" data-qid="qf_2">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">F.2 — What are the main barriers to implementing this definition in clinical practice?</div>
+            <textarea class="q-input" name="qf_2_barriers_practice" rows="3" placeholder="Describe key barriers in clinical practice…"></textarea>
+          </div>
+
+          <div class="q-block" data-qid="qf_3">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">F.3 — What are the main barriers to implementing this definition in clinical research?</div>
+            <textarea class="q-input" name="qf_3_barriers_research" rows="3" placeholder="Describe key barriers in research settings…"></textarea>
+          </div>
+
+          <div class="q-block" data-qid="qf_4">
+            <div class="q-edit-controls">
+              <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+              <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+              <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+              <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+            </div>
+            <div class="q-label" data-editable contenteditable="false">F.4 — Additional comments, suggested modifications, or questions for the working group:</div>
+            <textarea class="q-input" name="qf_4_additional" rows="4" placeholder="Any other thoughts for the group…"></textarea>
+          </div>
+        </div>
+        <button class="add-q-btn" onclick="addQuestion(document.getElementById('sec-final-questions'))">+ Add Question to this Section</button>
+      </div>
+    </div>
+
+    <!-- ADD SECTION -->
+    <button class="add-section-btn" id="addSectionBtn" onclick="addSection()">+ Add New Section</button>
+
+    <!-- SUBMIT -->
+    <div class="submit-section" id="submitArea">
+      <h3>Submit Your Response</h3>
+      <p>Your submission is anonymous. Thank you for contributing to this consensus effort.</p>
+      <button class="btn-submit" id="submitBtn" onclick="submitSurvey()">Submit Response →</button>
+    </div>
+
+    <div class="section success-screen" id="successScreen">
+      <div class="check">✓</div>
+      <h2>Response Submitted</h2>
+      <p>Thank you for your expert contribution to the GI Strictures Working Group Definitions Project. Your response has been recorded.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- EDIT TOOLBAR -->
+<div class="edit-toolbar">
+  <button class="edit-fab" id="editToggle" onclick="toggleEditMode()">✏ Edit Survey</button>
+  <button class="edit-fab save" id="saveBtn" style="display:none" onclick="saveEdits()">💾 Save Edits</button>
+  <button class="edit-fab export" id="exportBtn" style="display:none" onclick="exportHTML()">⬇ Export HTML</button>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────
+let editMode = false;
+let responses = {};
+let qCounter = 1000;
+
+// ── PROGRESS ──────────────────────────────────────────────────────
+function updateProgress() {
+  const inputs = document.querySelectorAll('input, textarea, select');
+  let filled = 0, total = 0;
+  inputs.forEach(inp => {
+    if (inp.type === 'radio' || inp.type === 'checkbox') return;
+    if (inp.closest('.edit-toolbar') || inp.closest('.section-edit-bar') || inp.closest('.q-edit-controls')) return;
+    total++;
+    if (inp.value && inp.value.trim()) filled++;
+  });
+  const likerts = document.querySelectorAll('.likert-scale');
+  likerts.forEach(ls => {
+    total++;
+    if (ls.querySelector('.selected')) filled++;
+  });
+  const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+}
+
+document.addEventListener('input', updateProgress);
+document.addEventListener('change', updateProgress);
+
+// ── LIKERT ────────────────────────────────────────────────────────
+function selectLikert(btn) {
+  if (editMode) return;
+  const scale = btn.closest('.likert-scale');
+  scale.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateProgress();
+}
+
+// ── SCROLL / NAV ──────────────────────────────────────────────────
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Highlight nav on scroll
+const sections = ['sec-intro','sec-participant','sec-1','sec-2','sec-3','sec-4','sec-5','sec-6','sec-final'];
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 120;
+  let current = sections[0];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) current = id;
+  });
+  document.querySelectorAll('.nav-item').forEach((item, i) => {
+    item.classList.toggle('active', sections[i] === current);
+  });
+});
+
+// ── COLLECT RESPONSES ─────────────────────────────────────────────
+function collectResponses() {
+  const data = {};
+  // Standard inputs
+  document.querySelectorAll('input[name], textarea[name], select[name]').forEach(inp => {
+    if (inp.closest('.edit-toolbar') || inp.closest('.section-edit-bar') || inp.closest('.q-edit-controls')) return;
+    const n = inp.name;
+    if (!n) return;
+    if (inp.type === 'radio') {
+      if (inp.checked) data[n] = inp.value;
+    } else if (inp.type === 'checkbox') {
+      if (!data[n]) data[n] = [];
+      if (inp.checked) data[n].push(inp.value);
+    } else {
+      data[n] = inp.value;
+    }
+  });
+  // Likert scales
+  document.querySelectorAll('.likert-scale').forEach(scale => {
+    const name = scale.dataset.name;
+    if (!name) return;
+    const sel = scale.querySelector('.selected');
+    data[name] = sel ? sel.textContent.trim() : '';
+  });
+  return data;
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────────
+async function submitSurvey() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  const data = collectResponses();
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      document.getElementById('submitArea').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      alert('Submission failed. Please try again.');
+      btn.disabled = false;
+      btn.textContent = 'Submit Response →';
+    }
+  } catch(e) {
+    alert('Network error. Please check your connection and try again.');
+    btn.disabled = false;
+    btn.textContent = 'Submit Response →';
+  }
+}
+
+// ── EDIT MODE ─────────────────────────────────────────────────────
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  document.getElementById('editIndicator').style.display = editMode ? 'block' : 'none';
+  document.getElementById('editToggle').textContent = editMode ? '✕ Exit Edit Mode' : '✏ Edit Survey';
+  document.getElementById('editToggle').classList.toggle('active', editMode);
+  document.getElementById('saveBtn').style.display = editMode ? 'flex' : 'none';
+  document.getElementById('exportBtn').style.display = editMode ? 'flex' : 'none';
+  // Toggle contenteditable
+  document.querySelectorAll('[data-editable]').forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+  });
+}
+
+function saveEdits() {
+  // Save edits by extracting current HTML content
+  const saved = {};
+  document.querySelectorAll('[data-editable]').forEach((el, i) => {
+    saved[i] = el.innerHTML;
+  });
+  localStorage.setItem('gi_survey_edits', JSON.stringify(saved));
+  const btn = document.getElementById('saveBtn');
+  const orig = btn.textContent;
+  btn.textContent = '✓ Saved!';
+  setTimeout(() => btn.textContent = orig, 1500);
+}
+
+// Load saved edits on page load
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('gi_survey_edits');
+  if (saved) {
+    const edits = JSON.parse(saved);
+    document.querySelectorAll('[data-editable]').forEach((el, i) => {
+      if (edits[i]) el.innerHTML = edits[i];
+    });
+  }
+});
+
+function exportHTML() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'GI_Stricture_Survey_Updated.html';
+  a.click();
+}
+
+// ── ADD QUESTION ──────────────────────────────────────────────────
+function addQuestion(container) {
+  if (!editMode) return;
+  qCounter++;
+  const qid = 'q_new_' + qCounter;
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.dataset.qid = qid;
+  block.innerHTML = `
+    <div class="q-edit-controls">
+      <button class="q-edit-btn" onclick="moveQUp(this)">↑ Up</button>
+      <button class="q-edit-btn" onclick="moveQDown(this)">↓ Down</button>
+      <button class="q-edit-btn" onclick="duplicateQ(this)">⊕ Duplicate</button>
+      <button class="q-edit-btn danger" onclick="deleteQ(this)">✕ Delete</button>
+      <select class="q-edit-btn" onchange="changeQType(this, '${qid}')" style="padding:4px 8px;cursor:pointer">
+        <option value="likert">Likert 1–9</option>
+        <option value="radio">Single Choice</option>
+        <option value="checkbox">Multi-Select</option>
+        <option value="text" selected>Free Text</option>
+        <option value="textarea">Long Text</option>
+        <option value="number">Number</option>
+      </select>
+    </div>
+    <div class="q-label" data-editable contenteditable="true">New question text — click to edit</div>
+    <textarea class="q-input" name="${qid}_answer" rows="2" placeholder="Response…"></textarea>
+  `;
+  container.appendChild(block);
+  block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function changeQType(sel, qid) {
+  const block = document.querySelector('[data-qid="' + qid + '"]') || sel.closest('.q-block');
+  const existing = block.querySelector('.q-input, .likert-wrap, .choice-list');
+  if (existing) existing.remove();
+  const label = block.querySelector('.q-label');
+  const type = sel.value;
+  let html = '';
+  if (type === 'likert') {
+    html = `<div class="likert-wrap">
+      <div class="likert-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      <div class="likert-scale" data-name="${qid}_likert">
+        ${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="likert-btn" onclick="selectLikert(this)">${n}</button>`).join('')}
+      </div></div>`;
+  } else if (type === 'radio' || type === 'checkbox') {
+    html = `<div class="choice-list" id="${qid}_choices">
+      <label class="choice-item"><input type="${type}" name="${qid}" value="option1"><label>Option 1</label></label>
+      <label class="choice-item"><input type="${type}" name="${qid}" value="option2"><label>Option 2</label></label>
+    </div>
+    <button class="q-edit-btn" style="margin-top:6px" onclick="addChoice('${qid}_choices','${type}')">+ Add option</button>`;
+  } else if (type === 'textarea') {
+    html = `<textarea class="q-input" name="${qid}_answer" rows="3" placeholder="Response…"></textarea>`;
+  } else if (type === 'number') {
+    html = `<input type="number" class="q-input" name="${qid}_answer" placeholder="Enter number…" style="width:200px">`;
+  } else {
+    html = `<textarea class="q-input" name="${qid}_answer" rows="2" placeholder="Response…"></textarea>`;
+  }
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  block.appendChild(div.firstElementChild);
+}
+
+function addChoice(containerId, type) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const count = container.querySelectorAll('label.choice-item').length + 1;
+  const item = document.createElement('label');
+  item.className = 'choice-item';
+  item.innerHTML = `<input type="${type}" name="${containerId.replace('_choices','')}" value="option${count}">
+    <label contenteditable="true" style="outline:none">Option ${count}</label>`;
+  container.appendChild(item);
+}
+
+// ── QUESTION CONTROLS ─────────────────────────────────────────────
+function moveQUp(btn) {
+  const block = btn.closest('.q-block');
+  const prev = block.previousElementSibling;
+  if (prev && prev.classList.contains('q-block')) {
+    block.parentNode.insertBefore(block, prev);
+  }
+}
+function moveQDown(btn) {
+  const block = btn.closest('.q-block');
+  const next = block.nextElementSibling;
+  if (next && next.classList.contains('q-block')) {
+    block.parentNode.insertBefore(next, block);
+  }
+}
+function duplicateQ(btn) {
+  const block = btn.closest('.q-block');
+  const clone = block.cloneNode(true);
+  clone.dataset.qid = 'q_dup_' + (++qCounter);
+  block.parentNode.insertBefore(clone, block.nextSibling);
+}
+function deleteQ(btn) {
+  if (!confirm('Delete this question?')) return;
+  btn.closest('.q-block').remove();
+}
+
+// ── SECTION CONTROLS ──────────────────────────────────────────────
+function moveSectionUp(section) {
+  const prev = section.previousElementSibling;
+  if (prev && prev.classList.contains('section')) {
+    section.parentNode.insertBefore(section, prev);
+  }
+}
+function moveSectionDown(section) {
+  const next = section.nextElementSibling;
+  if (next && next.classList.contains('section')) {
+    section.parentNode.insertBefore(next, section);
+  }
+}
+function deleteSection(section) {
+  if (!confirm('Delete this entire section and all its questions?')) return;
+  section.remove();
+}
+function addSection() {
+  if (!editMode) return;
+  const shell = document.getElementById('surveyForm');
+  const submitArea = document.getElementById('submitArea');
+  const section = document.createElement('div');
+  section.className = 'section';
+  section.id = 'sec_new_' + (++qCounter);
+  section.innerHTML = `
+    <div class="section-edit-bar">
+      <span>Section:</span>
+      <button class="q-edit-btn" onclick="moveSectionUp(this.closest('.section'))">↑ Move Up</button>
+      <button class="q-edit-btn" onclick="moveSectionDown(this.closest('.section'))">↓ Move Down</button>
+      <button class="q-edit-btn danger" onclick="deleteSection(this.closest('.section'))">✕ Delete Section</button>
+    </div>
+    <div class="section-header">
+      <div class="section-num" data-editable contenteditable="true">##</div>
+      <div class="section-title-wrap">
+        <div class="section-title" data-editable contenteditable="true">New Section Title</div>
+        <div class="section-subtitle" data-editable contenteditable="true">Section description — click to edit.</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div id="sec_new_${qCounter}_questions"></div>
+      <button class="add-q-btn" onclick="addQuestion(this.previousElementSibling)">+ Add Question to this Section</button>
+    </div>`;
+  shell.insertBefore(section, submitArea);
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
