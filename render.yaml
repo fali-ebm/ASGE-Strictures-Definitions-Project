@@ -1,13 +1,16 @@
 services:
   - type: web
-    name: gi-stricture-survey
+    name: gi-stricture-consensus
     env: python
+    plan: starter
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
       - key: ADMIN_KEY
-        generateValue: true
+        value: asge2026
     disk:
-      name: survey-data
+      name: gi-stricture-data
       mountPath: /opt/render/project/src
       sizeGB: 1

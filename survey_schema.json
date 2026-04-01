@@ -1,0 +1,427 @@
+{
+  "project_title": "GI Strictures Working Group Definitions Project",
+  "project_subtitle": "",
+  "intro": "This survey seeks to establish consensus definitions for recurrent and refractory benign strictures across the esophagus, duodenum/pylorus, and colorectum, anchored to patient-centered outcomes that meaningfully impact quality of life, functional status, and healthcare utilization.",
+  "sections": [
+    {
+      "id": "about_you",
+      "title": "About You",
+      "description": "A few brief questions about your background to help contextualise responses.",
+      "questions": [
+        {
+          "id": "participant_role",
+          "label": "Your role",
+          "type": "single",
+          "options": [
+            "Gastroenterologist",
+            "Surgeon",
+            "Other"
+          ]
+        },
+        {
+          "id": "clinician_years_practice",
+          "label": "[Clinicians] Years in practice",
+          "type": "text"
+        },
+        {
+          "id": "clinician_dilations_annual",
+          "label": "[Clinicians] Approximate number of stricture dilations performed annually",
+          "type": "text"
+        },
+        {
+          "id": "clinician_practice_focus",
+          "label": "[Clinicians] Primary practice focus",
+          "type": "multi",
+          "options": [
+            "Motility",
+            "IBD",
+            "Hepatology",
+            "Pancreatobiliary",
+            "General GI",
+            "Other"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section1",
+      "title": "Section 1: Patient-Centered Outcome Priorities",
+      "description": "Rate the importance of each outcome measure for defining treatment success/failure in benign GI strictures. Scale: 1 = Not important   3 = Neutral   5 = Critically important",
+      "questions": [
+        {
+          "id": "s1_symptom_free_interval",
+          "label": "Symptom-free interval — Duration without obstructive symptoms (dysphagia, vomiting, obstipation) requiring intervention",
+          "type": "likert5"
+        },
+        {
+          "id": "s1_quality_of_life",
+          "label": "Quality of life impact — Ability to eat normally, participate in social meals, maintain work capacity",
+          "type": "likert5"
+        },
+        {
+          "id": "s1_nutritional_status",
+          "label": "Nutritional status — Weight maintenance, serum albumin, freedom from supplemental nutrition (PEG, TPN)",
+          "type": "likert5"
+        },
+        {
+          "id": "s1_treatment_burden",
+          "label": "Treatment burden — Number of procedures, time away from work/family, procedural anxiety",
+          "type": "likert5"
+        },
+        {
+          "id": "s1_need_for_escalation",
+          "label": "Need for escalation — Requirement for surgery, permanent stent, or feeding tube",
+          "type": "likert5"
+        },
+        {
+          "id": "s1_procedural_complications",
+          "label": "Procedural complications — Perforation, bleeding, aspiration",
+          "type": "likert5"
+        },
+        {
+          "id": "s1_other_outcomes",
+          "label": "Are there other patient-centered outcomes not listed above that should be considered?",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "section2a",
+      "title": "Section 2A: Proposed Unified Definition — Refractory Stricture (Primary Criterion)",
+      "description": "The proposed PRIMARY criterion for REFRACTORY stricture requires ALL of the following components. Rate your agreement with each component individually, and suggest modifications where needed.\n\nFailure to achieve a symptom free period of ≥12 weeks, after ≥3 technically successful dilations to adequate diameter, performed at 2-4 week intervals, after adherence to etiology-directed therapy where applicable.\n\nAdequate diameter thresholds:\n   – Esophagus: ≥14 mm\n   – Pylorus: passage of adult gastroscope (~10 mm)\n   – Colorectum: passage of adult colonoscope (~12–13 mm)",
+      "questions": [
+        {
+          "id": "s2a_q1_symptom_threshold",
+          "label": "Failure to achieve a symptom-free period of ≥12 weeks",
+          "type": "likert5"
+        },
+        {
+          "id": "s2a_q2_dilation_count",
+          "label": "After ≥3 technically successful dilations to adequate diameter (Esophagus: ≥14 mm; Pylorus: passage of adult gastroscope ~10 mm; Colorectum: passage of adult colonoscope ~12–13 mm)",
+          "type": "likert5"
+        },
+        {
+          "id": "s2a_q3_dilation_interval",
+          "label": "Technically successful dilations performed at 2-4 week intervals, after adherence to etiology-directed therapy where applicable",
+          "type": "likert5"
+        },
+        {
+          "id": "s2a_q123_mod",
+          "label": "If you rated 1–2, what modification(s) would you suggest?",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "section2b",
+      "title": "Section 2B: Proposed Unified Definition — Refractory Stricture (Secondary Criteria)",
+      "description": "The following secondary criteria have been proposed. Any ONE is sufficient to classify a stricture as refractory. Rate your agreement with each criterion (1 = Strongly Disagree, 3 = Neutral, 5 = Strongly Agree) and suggest modifications where needed.",
+      "questions": [
+        {
+          "id": "s2b_q2_nutritional_support",
+          "label": "Requirement for nutritional support (enteral/parenteral feeding) due to stricture",
+          "type": "likert5"
+        },
+        {
+          "id": "s2b_q3_surgery_required",
+          "label": "Need for advanced endoscopic techniques or surgery for definitive stricture management due to failure of adequate symptom control with the established management approach",
+          "type": "likert5"
+        },
+        {
+          "id": "s2b_q4_longterm_stent",
+          "label": "Need for long-term stent placement due to failure of adequate symptom control with the established management approach",
+          "type": "likert5"
+        },
+        {
+          "id": "s2b_shared_mod",
+          "label": "If you rated 1–2, what modification(s) would you suggest?",
+          "type": "textarea"
+        },
+        {
+          "id": "s2b_q6_primary_and_secondary",
+          "label": "Should classification as 'refractory' require BOTH the primary criterion AND ≥1 secondary criterion, OR should meeting EITHER be sufficient?",
+          "type": "single",
+          "options": [
+            "Must meet BOTH primary AND ≥1 secondary criterion",
+            "Meeting EITHER primary OR ≥1 secondary criterion is sufficient",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s2b_q6_comments",
+          "label": "Comments",
+          "type": "textarea"
+        },
+        {
+          "id": "s3_q25_etiology_therapy",
+          "label": "Should the definition require documentation of etiology-directed therapy before a stricture can be classified as refractory?",
+          "type": "single",
+          "options": [
+            "Yes — must document PPI therapy for peptic, H. pylori eradication if positive, steroid trial for EoE, biologic optimization for Crohn's, etc.",
+            "No — this adds complexity and may delay appropriate classification",
+            "Partial — require for specific etiologies only (e.g., EoE, Crohn's)",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s3_q25_comments",
+          "label": "Comments",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "section3",
+      "title": "Section 3: Proposed Unified Definition — Recurrent Stricture",
+      "description": "",
+      "questions": [
+        {
+          "id": "s3_q1_initial_success",
+          "label": "Initial treatment success — patient achieved target luminal diameter AND a symptom-free period following dilation",
+          "type": "likert5"
+        },
+        {
+          "id": "s3_q2_symptomatic_relapse",
+          "label": "Symptomatic relapse — return of obstructive symptoms requiring intervention after the initial symptom-free period",
+          "type": "likert5"
+        },
+        {
+          "id": "s3_q3_symptom_threshold",
+          "label": "Proposed symptom-free threshold distinguishing recurrent from refractory: ≥12 weeks",
+          "type": "likert5"
+        },
+        {
+          "id": "s3_shared_mod",
+          "label": "If you rated 1–2, what modification(s) would you suggest?",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "section4",
+      "title": "Section 4: Etiology-Specific Considerations",
+      "description": "Different stricture etiologies may have inherently different natural histories and treatment responses. This section explores whether the unified definition should include etiology-specific modifications.",
+      "questions": [
+        {
+          "id": "s4_q1_etiology_modifications",
+          "label": "Should the unified definition include etiology-specific modifications?",
+          "type": "single",
+          "options": [
+            "Yes — different etiologies require different thresholds",
+            "No — maintain uniform definition for simplicity and comparability",
+            "Partial — maintain core definition but allow etiology-specific 'modifiers'",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s4_q2_etiology_specific",
+          "label": "If etiology-specific modifications are included, which etiologies warrant different thresholds? (Select all that apply)",
+          "type": "multi",
+          "options": [
+            "Caustic strictures (higher dilation threshold)",
+            "Radiation-induced strictures (trajectory-based assessment)",
+            "Crohn's disease-related strictures (longer symptom-free threshold; require medical optimization)",
+            "Eosinophilic esophagitis (require medical optimization before labeling refractory)",
+            "Malignancy-related strictures (exclude from benign definition entirely)",
+            "Other"
+          ]
+        },
+        {
+          "id": "s4_q2_other",
+          "label": "If Other, please specify",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "section5",
+      "title": "Section 5: Anatomic-Specific Considerations",
+      "description": "The esophagus, duodenum/pylorus, and colorectum have different anatomic and functional characteristics that may warrant site-specific modifications to the unified definition.",
+      "questions": [
+        {
+          "id": "s5_q1_unified_threshold",
+          "label": "Should the unified definition use the same symptom-free interval threshold across all anatomic sites?",
+          "type": "single",
+          "options": [
+            "Yes — 12 weeks is appropriate for all sites",
+            "No — different sites warrant different thresholds",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s5_q2_esophagus_threshold",
+          "label": "If different thresholds are warranted — Esophagus threshold:",
+          "type": "single",
+          "options": [
+            "4 weeks",
+            "8 weeks",
+            "12 weeks",
+            "16 weeks",
+            "6 months"
+          ]
+        },
+        {
+          "id": "s5_q2_duodenum_threshold",
+          "label": "If different thresholds are warranted — Duodenum/Pylorus threshold:",
+          "type": "single",
+          "options": [
+            "4 weeks",
+            "8 weeks",
+            "12 weeks",
+            "16 weeks",
+            "6 months"
+          ]
+        },
+        {
+          "id": "s5_q2_colorectum_threshold",
+          "label": "If different thresholds are warranted — Colorectum threshold:",
+          "type": "single",
+          "options": [
+            "4 weeks",
+            "8 weeks",
+            "12 weeks",
+            "16 weeks",
+            "6 months"
+          ]
+        },
+        {
+          "id": "s5_q3_adequate_diameter",
+          "label": "Should the definition of 'adequate diameter' be standardized across sites, or remain site-specific?",
+          "type": "single",
+          "options": [
+            "Standardized (e.g., ability to pass standard adult endoscope at each site)",
+            "Site-specific (14 mm esophagus, 9.8 mm pylorus, 12–13 mm colorectum)",
+            "Functional (resolution of obstructive symptoms regardless of measured diameter)",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s5_q4_colorectal_surveillance",
+          "label": "For colorectal strictures, should the ability to perform cancer surveillance colonoscopy be a required component of 'treatment success'?",
+          "type": "single",
+          "options": [
+            "Yes — inability to pass colonoscope for surveillance = treatment failure regardless of symptoms",
+            "No — symptom resolution is sufficient; surveillance can be achieved with alternative methods (CT colonography)",
+            "Partial — depends on patient's cancer risk (e.g., Crohn's, prior cancer, Lynch syndrome)",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s5_q4_comments",
+          "label": "Comments",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "section6",
+      "title": "Section 6: Implementation and Practical Considerations",
+      "description": "Any consensus definition must be practical to implement in clinical practice and research settings.",
+      "questions": [
+        {
+          "id": "s6_q1_symptom_documentation",
+          "label": "How should symptom-free intervals be documented in practice? (Select all that apply)",
+          "type": "multi",
+          "options": [
+            "Patient-reported symptom diaries",
+            "Validated symptom questionnaires at each visit (e.g., dysphagia score)",
+            "Clinician assessment at follow-up visits",
+            "Time to next procedure as proxy",
+            "Combination of above"
+          ]
+        },
+        {
+          "id": "s6_q3_endoscopic_confirmation",
+          "label": "Should the definition include a requirement for endoscopic confirmation of stricture recurrence, or is symptom recurrence sufficient?",
+          "type": "single",
+          "options": [
+            "Endoscopic confirmation required",
+            "Symptom recurrence sufficient",
+            "Either (endoscopic or symptomatic)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section7",
+      "title": "Section 7: Final Proposed Definitions — Overall Agreement",
+      "description": "Based on the preceding discussion, please rate your overall agreement with the following proposed definitions.",
+      "questions": [
+        {
+          "id": "s7_refractory_full_text",
+          "label": "PROPOSED DEFINITION — REFRACTORY BENIGN GI STRICTURE\n\nA benign GI stricture is classified as REFRACTORY if it meets the PRIMARY criterion OR any ONE of the SECONDARY criteria:\n\nPRIMARY CRITERION:\nFailure to achieve a symptom free period of ≥12 weeks, after ≥3 technically successful dilations to adequate diameter, performed at 2-4 week intervals, after adherence to etiology-directed therapy where applicable.\n\nAdequate diameter thresholds:\n   – Esophagus: ≥14 mm\n   – Pylorus: passage of adult gastroscope (~10 mm)\n   – Colorectum: passage of adult colonoscope (~12–13 mm)\n\nSECONDARY CRITERIA (any one sufficient):\n• Requirement for nutritional support (enteral/parenteral feeding) due to stricture\n• Need for advanced endoscopic techniques or surgery for definitive stricture management due to failure of adequate symptom control with the established management approach\n• Need for long-term stent placement due to failure of adequate symptom control with the established management approach",
+          "type": "info"
+        },
+        {
+          "id": "s7_q1_refractory_agreement",
+          "label": "Rate your OVERALL agreement with the REFRACTORY definition. (1 = Strongly Disagree, 3 = Neutral, 5 = Strongly Agree)",
+          "type": "likert5"
+        },
+        {
+          "id": "s7_q1_refractory_changes",
+          "label": "If you rated 1–2, what specific changes would make this definition acceptable?",
+          "type": "textarea"
+        },
+        {
+          "id": "s7_recurrent_full_text",
+          "label": "PROPOSED DEFINITION — RECURRENT BENIGN GI STRICTURE\n\nA benign GI stricture is classified as RECURRENT if it meets ALL of the following:\n• Initial treatment success — patient achieved target luminal diameter AND a symptom-free period following dilation\n• Symptomatic relapse — return of obstructive symptoms requiring intervention after the initial symptom-free period\n• Proposed symptom-free threshold distinguishing recurrent from refractory: ≥12 weeks",
+          "type": "info"
+        },
+        {
+          "id": "s7_q2_recurrent_agreement",
+          "label": "Rate your OVERALL agreement with the RECURRENT definition. (1 = Strongly Disagree, 3 = Neutral, 5 = Strongly Agree)",
+          "type": "likert5"
+        },
+        {
+          "id": "s7_q2_recurrent_changes",
+          "label": "If you rated 1–2, what specific changes would make this definition acceptable?",
+          "type": "textarea"
+        },
+        {
+          "id": "s7_q3_recurrent_to_refractory",
+          "label": "Should the definition include an explicit pathway for reclassification from 'recurrent' to 'refractory'? If so, how many recurrent episodes should trigger reclassification?",
+          "type": "single",
+          "options": [
+            "Yes — after 2 recurrent episodes",
+            "Yes — after 3 recurrent episodes",
+            "Yes — after failure of repeat dilation for a recurrent episode (regardless of episode count)",
+            "No — recurrent and refractory should remain completely separate classifications",
+            "Unsure"
+          ]
+        },
+        {
+          "id": "s7_q3_comments",
+          "label": "Comments on the recurrent-to-refractory pathway",
+          "type": "textarea"
+        },
+        {
+          "id": "s7_q4_research_utility",
+          "label": "Rate the utility of these proposed definitions for RESEARCH purposes (clinical trial design, comparative effectiveness research). (1 = Not useful, 3 = Neutral, 5 = Highly useful)",
+          "type": "likert5"
+        },
+        {
+          "id": "s7_q5_clinical_utility",
+          "label": "Rate the utility of these proposed definitions for CLINICAL PRACTICE (guiding individual patient management decisions). (1 = Not useful, 3 = Neutral, 5 = Highly useful)",
+          "type": "likert5"
+        },
+        {
+          "id": "s7_q6_guideline_adoption",
+          "label": "How likely are you to adopt these definitions in your own clinical practice or research if endorsed by a major society (e.g., ASGE, ACG, ESGE)?",
+          "type": "single",
+          "options": [
+            "Very likely — I would adopt immediately",
+            "Likely — I would adopt after reviewing the final publication",
+            "Uncertain — depends on the final wording and supporting evidence",
+            "Unlikely — I prefer existing site-specific definitions",
+            "Very unlikely — I do not find this framework useful"
+          ]
+        },
+        {
+          "id": "s7_q8_final_comments",
+          "label": "Any additional comments, concerns, or suggestions for the working group?",
+          "type": "textarea"
+        }
+      ]
+    }
+  ]
+}

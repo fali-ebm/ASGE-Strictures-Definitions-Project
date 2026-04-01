@@ -1,0 +1,190 @@
+{
+  "id": "section3",
+  "title": "Section 3: Clinical Vignettes for Definition Testing",
+  "description": "The following clinical scenarios test how the proposed definitions would be applied in practice. Your responses will help identify areas of disagreement and refine the definitions.",
+  "questions": [
+    {
+      "id": "s3_v1_intro",
+      "label": "VIGNETTE 1 — Esophageal Stricture: A 62-year-old man with caustic ingestion 2 years ago has undergone 4 dilations. His symptom-free intervals were 3, 5, 6, and 4 weeks respectively. He presents with recurrent dysphagia 4 weeks after his 4th dilation.",
+      "type": "info"
+    },
+    {
+      "id": "s3_v1_q1_proposed",
+      "label": "Q3.1: Using the PROPOSED definition (≥3 dilations, 12-week symptom-free interval), how would you classify this patient?",
+      "type": "single",
+      "options": [
+        "Refractory stricture (meets primary criterion: ≥3 dilations, never achieved 12-week symptom-free interval)",
+        "Recurrent stricture (achieved initial response but recurred <12 weeks)",
+        "Neither — needs more dilations before classification",
+        "Unsure"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v1_q2_asge",
+      "label": "Q3.2: Using the CURRENT ASGE definition (5 dilations, 4-week threshold), how would you classify this patient?",
+      "type": "single",
+      "options": [
+        "Refractory stricture",
+        "Recurrent stricture",
+        "Neither — needs more dilations before classification",
+        "Unsure"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v1_q3_better_classification",
+      "label": "Q3.3: Which classification better reflects this patient's clinical status and guides appropriate management?",
+      "type": "single",
+      "options": [
+        "Proposed definition classification",
+        "Current ASGE definition classification",
+        "Neither — both are inadequate"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v1_comments",
+      "label": "Q3.3: Comments on Vignette 1",
+      "type": "textarea",
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v2_intro",
+      "label": "VIGNETTE 2 — Pyloric Stricture: A 45-year-old woman with NSAID-induced pyloric ulcer disease has undergone 3 balloon dilations. Symptom-free intervals were 8, 10, and 14 weeks. She now presents with recurrent symptoms 14 weeks after her 3rd dilation.",
+      "type": "info"
+    },
+    {
+      "id": "s3_v2_q4_proposed",
+      "label": "Q3.4: Using the PROPOSED definition, how would you classify this patient?",
+      "type": "single",
+      "options": [
+        "Refractory stricture",
+        "Recurrent stricture",
+        "Successfully treated (symptom-free period exceeded 12 weeks)",
+        "Unsure"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v2_q5_success_definition",
+      "label": "Q3.5: Given she achieved a 14-week symptom-free interval after her 3rd dilation, should she be considered:",
+      "type": "single",
+      "options": [
+        "A treatment success (symptom-free period exceeded 12-week threshold, suggesting durable response)",
+        "A recurrent stricture (initial success followed by return of symptoms, even though interval exceeded threshold)",
+        "Still at risk and requiring continued surveillance (one successful interval does not guarantee long-term success)",
+        "Unsure"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v2_q6_threshold_adequacy",
+      "label": "Q3.6: Does this vignette suggest that the 12-week threshold may be:",
+      "type": "single",
+      "options": [
+        "Too short — should be extended to 6 months to better predict durable response",
+        "Appropriate — 14 weeks represents meaningful success even if not permanent",
+        "Irrelevant — we should focus on cumulative symptom-free time rather than single intervals"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v2_comments",
+      "label": "Q3.6: Comments on Vignette 2",
+      "type": "textarea",
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v3_intro",
+      "label": "VIGNETTE 3 — Colorectal Stricture: A 38-year-old man has a sigmoid stricture at a previous surgical anastomosis. Colonoscopy cannot pass beyond the stricture. He has undergone 3 balloon dilations with symptom-free intervals of 4 months, 5 months, and 3 months. His inflammatory disease is in remission on biologic therapy (fecal calprotectin 50 μg/g). He now presents with abdominal cramping and constipation 3 months after his 3rd dilation.",
+      "type": "info"
+    },
+    {
+      "id": "s3_v3_q7_proposed",
+      "label": "Q3.7: Using the PROPOSED definition, how would you classify this patient?",
+      "type": "single",
+      "options": [
+        "Refractory stricture (symptom-free interval <12 weeks after 3rd dilation)",
+        "Recurrent stricture (achieved initial success but symptoms returned)",
+        "Successfully treated (longest interval was 5 months, suggesting progressive improvement)",
+        "Unsure"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v3_q8_trend_pattern",
+      "label": "Q3.8: This patient's symptom-free intervals show a pattern: 4 months → 5 months → 3 months. Does this pattern suggest:",
+      "type": "single",
+      "options": [
+        "Progressive improvement initially, then treatment failure (refractory)",
+        "Variable but acceptable response (recurrent, not refractory)",
+        "Need for adjunctive therapy (steroids, biologics optimization) before labeling as refractory",
+        "The definition should account for trends in symptom-free intervals, not just the most recent one"
+      ],
+      "tab": "secondary"
+    },
+    {
+      "id": "s3_v3_q9_inflammation_status",
+      "label": "Q3.9: Should the presence of quiescent inflammatory disease (documented by fecal calprotectin and endoscopy) influence classification?",
+      "type": "single",
+      "options": [
+        "Yes — strictures in the setting of active inflammation should be classified separately",
+        "No — the definition should be based on functional outcomes regardless of inflammatory status",
+        "Unsure"
+      ],
+      "tab": "secondary"
+    },
+    {
+      "id": "s3_v3_comments",
+      "label": "Q3.9: Comments on Vignette 3",
+      "type": "textarea",
+      "tab": "secondary"
+    },
+    {
+      "id": "s3_v4_intro",
+      "label": "VIGNETTE 4 — Esophageal Stricture with High Treatment Burden: A 55-year-old woman with radiation-induced esophageal stricture (history of lung cancer radiation 3 years ago) has undergone 8 dilations over 10 months. Symptom-free intervals have been progressively lengthening: 4–6 weeks → 6–8 weeks → 8–10 weeks. She maintains adequate oral nutrition and her most recent dilation was 9 weeks ago with no current symptoms.",
+      "type": "info"
+    },
+    {
+      "id": "s3_v4_q10_proposed",
+      "label": "Q3.10: Using the PROPOSED definition, how would you classify this patient?",
+      "type": "single",
+      "options": [
+        "Refractory stricture (meets secondary criterion: >6 dilations in 12 months)",
+        "Not refractory (symptom-free intervals are progressively improving; may eventually achieve 12-week threshold)",
+        "Borderline — needs continued observation before classification",
+        "Unsure"
+      ],
+      "tab": "proposed"
+    },
+    {
+      "id": "s3_v4_q11_trajectory",
+      "label": "Q3.11: Her symptom-free intervals are progressively lengthening. Should this trajectory influence classification?",
+      "type": "single",
+      "options": [
+        "Yes — progressive improvement suggests eventual success; should not be labeled refractory",
+        "No — the absolute number of dilations (8 in 10 months) indicates refractory disease regardless of trajectory",
+        "Unsure"
+      ],
+      "tab": "secondary"
+    },
+    {
+      "id": "s3_v4_q12_trajectory_modifier",
+      "label": "Q3.12: Should the definition include a 'trajectory modifier' that accounts for improving symptom-free intervals?",
+      "type": "single",
+      "options": [
+        "Yes — patients with improving intervals should be classified differently than those with stable or worsening intervals",
+        "No — this adds too much complexity; definitions should be based on absolute thresholds",
+        "Unsure"
+      ],
+      "tab": "secondary"
+    },
+    {
+      "id": "s3_v4_comments",
+      "label": "Q3.12: Comments on Vignette 4",
+      "type": "textarea",
+      "tab": "secondary"
+    }
+  ]
+}
